@@ -100,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
         if path in ("/","/rain-lab"):
             return self.reply(b"",303,headers={"Location":PREFIX})
         if path in (PREFIX,PREFIX+"index.html"):
-            return self.reply(HTML.read_bytes(),kind="text/html; charset=utf-8")
+            return self.reply(HTML.read_bytes().replace(b'data-classroom="no"',b'data-classroom="yes"'),kind="text/html; charset=utf-8")
         s=self.session()
         if path==PREFIX+"api/session":
             return self.reply({"app":"rain-lab","account":s["seat"] if s else None,"csrf":s["csrf"] if s else ""})
